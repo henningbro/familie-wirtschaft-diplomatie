@@ -8,6 +8,7 @@ datum: 2026-11-06
 import Diagramm from '../../components/Diagramm.astro';
 import absolventen from '../../data/physiotherapie-absolventen.json';
 import beschaeftigte from '../../data/physiotherapie-beschaeftigte.json';
+import vergleich from '../../data/physiotherapie-vergleich.json';
 
 Physiotherapeutin oder Physiotherapeut wird man in Deutschland in der Regel
 über eine dreijährige Ausbildung an einer Berufsfachschule oder einer Schule
@@ -106,13 +107,60 @@ Grundlage ist die Gesundheitspersonalrechnung des Statistischen Bundesamts.
   abgerufen="2026-11-06"
 />
 
-## Was die Zahlen nicht zeigen
+## Abschlüsse und Beschäftigte im Vergleich
 
 Wie viele ausgebildete Physiotherapeutinnen und Physiotherapeuten heute noch
 im Beruf arbeiten, wird amtlich nicht erfasst. Die Gesundheitspersonalrechnung
-zählt nur, wer den Beruf ausübt, nicht, wer ihn erlernt hat. Die beiden
-Diagramme lassen sich auch nicht gegeneinander verrechnen: Die Zahl der
-Beschäftigten verändert sich nicht nur durch Berufseinsteiger und
-Berufsaussteiger, sondern auch durch Eintritte in den Ruhestand, durch
-Fachkräfte mit ausländischer Ausbildung, durch Rückkehrerinnen und Rückkehrer
-nach einer Pause und durch Beschäftigte mit mehreren Arbeitsverhältnissen.
+zählt nur, wer den Beruf ausübt, nicht, wer ihn erlernt hat.
+
+Das dritte Diagramm stellt deshalb zwei selbst berechnete Größen
+gegenüber, in Tausend, Deutschland, 2014–2024:
+
+- **Abgeschlossene Ausbildungen seit 2014 (aufsummiert):** die Summe der
+  Absolventinnen und Absolventen aus dem ersten Diagramm vom Abgangsjahr 2014
+  bis zum jeweiligen Jahr.
+- **Zunahme der Beschäftigten seit Ende 2013:** die Zahl der
+  Beschäftigungsverhältnisse aus dem zweiten Diagramm zum 31. Dezember des
+  jeweiligen Jahres abzüglich der Zahl zum 31. Dezember 2013.
+
+Der Abstand zwischen beiden Linien ist **nicht** die Zahl der
+Absolventinnen und Absolventen, die den Beruf verlassen haben. Er ergibt sich
+aus mehreren Vorgängen, die sich nicht voneinander trennen lassen:
+
+- **Abgänge aus dem Beruf:** Eintritte in den Ruhestand, Todesfälle,
+  Berufswechsel, Elternzeit und andere Pausen sowie Wegzug ins Ausland –
+  sowohl bei frisch Ausgebildeten als auch bei Beschäftigten, die schon vor
+  2014 im Beruf waren.
+- **Zugänge, die nicht in der Ausbildungsstatistik stehen:** Fachkräfte mit
+  ausländischer Ausbildung, Absolventinnen und Absolventen von Hochschulen
+  sowie Rückkehrerinnen und Rückkehrer nach einer Pause.
+- **Zählweise:** Die Gesundheitspersonalrechnung zählt
+  Beschäftigungsverhältnisse; wer in mehreren Einrichtungen arbeitet, wird
+  mehrfach gezählt. Die Beschäftigtenzahlen sind auf Tausend gerundet.
+- **Lücken:** In den Abschlüssen für 2020 und 2021 fehlt Schleswig-Holstein,
+  die aufsummierte Linie liegt deshalb etwas zu niedrig.
+
+<Diagramm
+  typ="linie"
+  daten={vergleich}
+  x="jahr"
+  y="wert"
+  serie="reihe"
+  serienFarben={{
+    'Abgeschlossene Ausbildungen seit 2014 (aufsummiert)': 'gold',
+    'Zunahme der Beschäftigten seit Ende 2013': 'schwarz',
+  }}
+  einheit="Tsd."
+  titel="Abgeschlossene Ausbildungen und Zunahme der Beschäftigten in der Physiotherapie"
+  untertitel="In Tausend, Deutschland, 2014–2024, eigene Berechnung"
+  quelle="Statistisches Bundesamt, Fachserie 11 Reihe 2 „Berufliche Schulen“, Statistischer Bericht „Berufliche Schulen und Schulen des Gesundheitswesens – Berufsbezeichnungen“ und Gesundheitspersonalrechnung (GENESIS-Tabelle 23621-0004), jeweils KldB 2010 Nr. 81713, eigene Berechnung"
+  quelleUrl="https://www-genesis.destatis.de/datenbank/online/statistic/23621/table/23621-0004"
+  abgerufen="2026-11-06"
+/>
+
+## Was die Zahlen nicht zeigen
+
+Aus den amtlichen Daten lässt sich weder ablesen, wie viele Ausgebildete
+den Beruf verlassen, noch, wie lange sie im Durchschnitt darin arbeiten.
+Dazu wären Angaben zu einzelnen Personen über ihr Berufsleben hinweg nötig,
+die keine der verwendeten Statistiken enthält.
