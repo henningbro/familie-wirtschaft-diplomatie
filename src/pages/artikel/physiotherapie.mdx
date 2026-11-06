@@ -1,0 +1,118 @@
+---
+layout: ../../layouts/ArtikelLayout.astro
+titel: Ausbildung und Beschäftigung in der Physiotherapie
+beschreibung: Wie viele Menschen in Deutschland jedes Jahr ihre Ausbildung zur Physiotherapeutin oder zum Physiotherapeuten abschließen (2014–2024) und wie viele als Physiotherapeutin oder Physiotherapeut beschäftigt sind (2012–2024), nach Vollzeit und Teilzeit.
+kategorien: [Arbeitsmarkt, Bildung]
+datum: 2026-11-06
+---
+import Diagramm from '../../components/Diagramm.astro';
+import absolventen from '../../data/physiotherapie-absolventen.json';
+import beschaeftigte from '../../data/physiotherapie-beschaeftigte.json';
+
+Physiotherapeutin oder Physiotherapeut wird man in Deutschland in der Regel
+über eine dreijährige Ausbildung an einer Berufsfachschule oder einer Schule
+des Gesundheitswesens, die mit einer staatlichen Prüfung endet
+([Masseur- und Physiotherapeutengesetz](https://www.gesetze-im-internet.de/mphg/BJNR108400994.html),
+abgerufen am 6. November 2026). Dieser Artikel stellt die Zahl der
+Ausbildungsabschlüsse der Zahl der Beschäftigten im Beruf gegenüber.
+
+## Ausbildungsabschlüsse
+
+Das erste Diagramm zeigt die Zahl der Absolventinnen und Absolventen der
+Ausbildung zur Physiotherapeutin bzw. zum Physiotherapeuten je Abgangsjahr,
+Deutschland, 2014–2024, in Personen.
+
+- **Absolventinnen und Absolventen:** Schülerinnen und Schüler, die die
+  Ausbildung mit Abschlusszeugnis beendet haben. Wer die Ausbildung abbricht
+  oder die Prüfung nicht besteht, ist nicht enthalten.
+- **Schularten:** Je nach Bundesland findet die Ausbildung an
+  Berufsfachschulen oder an Schulen des Gesundheitswesens statt; beide sind
+  zusammengefasst.
+- **Nicht enthalten:** Abschlüsse an Hochschulen, auch in Studiengängen, die
+  selbst zur Berufszulassung führen, sowie die verwandte Ausbildung zur
+  Masseurin und medizinischen Bademeisterin bzw. zum Masseur und
+  medizinischen Bademeister.
+
+Für 2020 und 2021 fehlen die Angaben aus Schleswig-Holstein (Markierung 1).
+Für 2014 sind einzelne Länderwerte vom Statistischen Bundesamt geschätzt.
+Die Werte sind zur Geheimhaltung teilweise gerundet. Ältere Jahrgänge sind
+nicht nach derselben Berufsbezeichnung ausgewiesen und deshalb nicht
+enthalten.
+
+<Diagramm
+  typ="balken"
+  daten={absolventen}
+  x="jahr"
+  y="wert"
+  farbe="gold"
+  titel="Abgeschlossene Ausbildungen zur Physiotherapeutin bzw. zum Physiotherapeuten"
+  untertitel="Absolventinnen und Absolventen je Abgangsjahr, Deutschland, 2014–2024"
+  quelle="Statistisches Bundesamt, Fachserie 11 Reihe 2 „Berufliche Schulen“ (Ausgaben 2014/15–2020/21, Tabelle 4.4) und Statistischer Bericht „Berufliche Schulen und Schulen des Gesundheitswesens – Berufsbezeichnungen“ (Ausgaben 2021/22–2024/25, Tabelle 21121-20), KldB 2010 Nr. 81713"
+  quelleUrl="https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bildung-Forschung-Kultur/Schulen/Publikationen/_publikationen-schulen.html"
+  abgerufen="2026-11-06"
+  ereignisse={[
+    {
+      x: 2020,
+      text: '2020 und 2021 ohne Schleswig-Holstein, da das Land für diese Jahre keine Zuordnung zu Berufen an Berufsfachschulen und keine Angaben zu Schulen des Gesundheitswesens geliefert hat.',
+      quelle: 'Statistisches Bundesamt, Statistischer Bericht Berufliche Schulen – Berufsbezeichnungen 2021/22, Tabelle 21121-20',
+      quelleUrl: 'https://www.statistischebibliothek.de/mir/receive/DEHeft_mods_00148211',
+      abgerufen: '2026-11-06',
+    },
+  ]}
+/>
+
+Die älteren Ausgaben sind in der Statistischen Bibliothek archiviert:
+[Fachserie 11 Reihe 2](https://www.statistischebibliothek.de/mir/receive/DESerie_mods_00000111)
+und [Statistischer Bericht – Berufsbezeichnungen](https://www.statistischebibliothek.de/mir/receive/DESerie_mods_00007624)
+(abgerufen am 6. November 2026).
+
+## Beschäftigte im Beruf
+
+Das zweite Diagramm zeigt die Zahl der Beschäftigten, die als
+Physiotherapeutin oder Physiotherapeut arbeiten, in Tausend, jeweils zum
+31. Dezember, Deutschland, 2012–2024, aufgeteilt nach Vollzeit und Teilzeit.
+Grundlage ist die Gesundheitspersonalrechnung des Statistischen Bundesamts.
+
+- **Beschäftigte:** Angestellte, Beamtinnen und Beamte sowie Selbstständige
+  und mithelfende Familienangehörige, die den Beruf in einer Einrichtung des
+  Gesundheitswesens ausüben, etwa in Praxen, Krankenhäusern oder
+  Reha-Einrichtungen. Gezählt wird der ausgeübte Beruf, nicht der erlernte.
+- **Beschäftigungsverhältnisse:** Wer in mehreren Einrichtungen arbeitet,
+  wird mehrfach gezählt. Die Zahl der Personen ist daher etwas kleiner.
+- **Vollzeit:** regelmäßige Arbeitszeit in Höhe der üblichen vollen
+  Wochenarbeitszeit. **Teilzeit und geringfügig:** alle Beschäftigten mit
+  kürzerer Arbeitszeit, einschließlich Minijobs.
+- **Abgrenzung:** Berufsgattung „Physiotherapie – Spezialist“ (KldB 2010
+  Nr. 81713), zu der die ausgebildeten Physiotherapeutinnen und
+  Physiotherapeuten gehören. Masseurinnen und Masseure sowie medizinische
+  Bademeisterinnen und Bademeister zählen zu einer anderen Berufsgattung und
+  sind nicht enthalten.
+
+<Diagramm
+  typ="balken-gestapelt"
+  daten={beschaeftigte}
+  x="jahr"
+  y="wert"
+  serie="art"
+  serienFarben={{
+    'Vollzeit': 'schwarz',
+    'Teilzeit und geringfügig': 'gold',
+  }}
+  einheit="Tsd."
+  titel="Beschäftigte Physiotherapeutinnen und Physiotherapeuten"
+  untertitel="Beschäftigungsverhältnisse in Tausend, jeweils zum 31. Dezember, Deutschland, 2012–2024"
+  quelle="Statistisches Bundesamt, Gesundheitspersonalrechnung, GENESIS-Tabelle 23621-0004, Beruf KldB 2010 Nr. 81713 (Stand 21. September 2026)"
+  quelleUrl="https://www-genesis.destatis.de/datenbank/online/statistic/23621/table/23621-0004"
+  abgerufen="2026-11-06"
+/>
+
+## Was die Zahlen nicht zeigen
+
+Wie viele ausgebildete Physiotherapeutinnen und Physiotherapeuten heute noch
+im Beruf arbeiten, wird amtlich nicht erfasst. Die Gesundheitspersonalrechnung
+zählt nur, wer den Beruf ausübt, nicht, wer ihn erlernt hat. Die beiden
+Diagramme lassen sich auch nicht gegeneinander verrechnen: Die Zahl der
+Beschäftigten verändert sich nicht nur durch Berufseinsteiger und
+Berufsaussteiger, sondern auch durch Eintritte in den Ruhestand, durch
+Fachkräfte mit ausländischer Ausbildung, durch Rückkehrerinnen und Rückkehrer
+nach einer Pause und durch Beschäftigte mit mehreren Arbeitsverhältnissen.
