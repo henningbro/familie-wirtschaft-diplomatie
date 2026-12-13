@@ -1,0 +1,93 @@
+---
+layout: ../../layouts/ArtikelLayout.astro
+titel: Industriestrompreise im Vergleich – Deutschland, Frankreich, Großbritannien und USA
+beschreibung: Was Industrieunternehmen in Deutschland, Frankreich, Großbritannien und den USA seit 1995 für Strom bezahlen, in Cent je Kilowattstunde. Für China liegt keine vergleichbare Zeitreihe vor.
+kategorien: [Wirtschaft]
+datum: 2026-12-13
+---
+import Diagramm from '../../components/Diagramm.astro';
+import preise from '../../data/industriestrompreise.json';
+
+Das Diagramm zeigt die durchschnittlichen Strompreise für industrielle
+Abnehmer in Deutschland, Frankreich, Großbritannien und den USA von 1995 bis
+2025, in Euro-Cent je Kilowattstunde (ct/kWh) und in jeweiligen Preisen,
+also ohne Inflationsbereinigung.
+
+Die vier Länder werden aus jeweils eigenen amtlichen Quellen gespeist. Die
+Abgrenzung unterscheidet sich deshalb:
+
+- **Deutschland und Frankreich:** Preise für Industrieabnehmer mit einem
+  Jahresverbrauch von 2 bis 20 Gigawattstunden (ab 2007; davor Eurostats
+  Verbrauchsklasse mit 2 Gigawattstunden), ohne Mehrwertsteuer und andere
+  erstattungsfähige Steuern, aber einschließlich nicht erstattungsfähiger
+  Steuern, Abgaben und Netzentgelte. Jahreswert: Mittel aus beiden
+  Halbjahren.
+- **Großbritannien:** Durchschnittspreis aller Abnehmer im Verarbeitenden
+  Gewerbe in Großbritannien (ohne Nordirland), ohne Mehrwertsteuer und ohne
+  die Klimaschutzabgabe (Climate Change Levy), in britischen Pence je
+  Kilowattstunde, umgerechnet in Euro.
+- **USA:** Durchschnittserlös je Kilowattstunde bei allen Industriekunden,
+  einschließlich Steuern, in US-Cent, umgerechnet in Euro.
+- **Umrechnung:** mit den jährlichen Durchschnittskursen der
+  Europäischen Zentralbank (über Eurostat).
+
+Die Werte sind deshalb nur eingeschränkt miteinander vergleichbar; die
+Verläufe innerhalb eines Landes sind belastbarer als der genaue Abstand
+zwischen den Ländern. Bei Deutschland und Frankreich ändert Eurostat 2007 die
+Verbrauchsklasse; die Werte davor und danach sind nicht unmittelbar
+vergleichbar (Markierung 1). Markierung 2 zeigt den Zeitpunkt, ab dem Russland Gaslieferungen drosselte.
+
+<Diagramm
+  typ="linie"
+  daten={preise}
+  x="jahr"
+  y="wert"
+  serie="land"
+  serienFarben={{
+    Deutschland: 'schwarz',
+    Frankreich: '#1f4e79',
+    Großbritannien: 'rot',
+    USA: 'gold',
+  }}
+  einheit="ct/kWh"
+  titel="Strompreise für die Industrie"
+  untertitel="Euro-Cent je Kilowattstunde, jeweilige Preise, 1995–2025"
+  quelle="Eurostat (nrg_pc_205, ert_bil_eur_a), U.S. Energy Information Administration (Monthly Energy Review, Tabelle 9.8), DESNZ (Tabelle 3.1.4), eigene Berechnung"
+  quelleUrl="https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205/default/table?lang=de"
+  abgerufen="2026-12-13"
+  ereignisse={[
+    {
+      x: 2007,
+      text: 'Ab 2007 weist Eurostat Preise für die Verbrauchsklasse von 2 bis 20 Gigawattstunden aus (davor: 2 Gigawattstunden); Deutschland und Frankreich sind dadurch nicht unmittelbar mit den Vorjahren vergleichbar.',
+      quelle: 'Eurostat, Datensatz nrg_pc_205',
+      quelleUrl: 'https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205/default/table?lang=de',
+      abgerufen: '2026-12-13',
+    },
+    {
+      x: 2022,
+      text: 'Am 15. Juni 2022 drosselt Russland die Gaslieferungen durch die Pipeline Nord Stream 1 auf etwa 40 Prozent der Höchstleistung.',
+      quelle: 'Bundesnetzagentur, Lagebericht Gasversorgung vom 24. Juni 2022',
+      quelleUrl: 'https://www.bundesnetzagentur.de/DE/Gasversorgung/aktuelle_gasversorgung/_downloads/2022/06_Juni_22/220624_gaslage.pdf?__blob=publicationFile&v=1',
+      abgerufen: '2026-12-13',
+    },
+  ]}
+/>
+
+## Quellen
+
+- Deutschland, Frankreich: [Eurostat, Strompreise für Nichthaushaltskunden (nrg_pc_205)](https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205/default/table?lang=de), Stand 19. Oktober 2026, abgerufen am 13. Dezember 2026.
+- Großbritannien: [Department for Energy Security and Net Zero, Prices of fuels purchased by manufacturing industry](https://www.gov.uk/government/statistical-data-sets/prices-of-fuels-purchased-by-manufacturing-industry), Tabelle 3.1.4, Stand 29. September 2026, abgerufen am 13. Dezember 2026.
+- USA: [U.S. Energy Information Administration, Monthly Energy Review, Tabelle 9.8](https://www.eia.gov/totalenergy/data/browser/?tbl=T09.08), abgerufen am 13. Dezember 2026.
+- Wechselkurse: [Eurostat, Jahresdurchschnitt der Euro-Referenzkurse (ert_bil_eur_a)](https://ec.europa.eu/eurostat/databrowser/view/ert_bil_eur_a/default/table?lang=de), abgerufen am 13. Dezember 2026.
+
+## Warum China fehlt
+
+Für China gibt es keine frei zugängliche, amtliche Zeitreihe der
+Industriestrompreise über mehrere Jahrzehnte, die mit den anderen Ländern
+vergleichbar wäre. Die Preise werden von den Provinzen festgelegt und
+unterscheiden sich je nach Region und Spannungsebene stark. Die
+Internationale Energieagentur (IEA) führt entsprechende Daten in einer
+kostenpflichtigen Datenbank, und selbst sie weist laut ihrer
+[Veröffentlichung zu Strompreisen für die Industrie](https://www.iea.org/data-and-statistics/charts/estimated-final-electricity-price-for-large-industrial-customers-in-energy-intensive-industries-2019-2024)
+für China nur Näherungswerte ab 2019 aus. Um keine unbelegten Zahlen zu
+zeigen, ist China in diesem Artikel nicht enthalten.
