@@ -1,0 +1,201 @@
+---
+layout: ../../layouts/ArtikelLayout.astro
+titel: Wo KI-Rechenzentren gebaut werden – in H100-Äquivalenten
+beschreibung: Wo große KI-Rechenzentren stehen, wie viel Rechenleistung sie bereits liefern und wie viel bis Ende 2027 und danach hinzukommen soll, gemessen in Äquivalenten der Nvidia-Grafikprozessoren H100 – nach der Datenbank von Epoch AI, mit Vergleich zu den Rechenzentren in Deutschland.
+kategorien: [Wirtschaft]
+datum: 2026-12-13
+---
+import Diagramm from '../../components/Diagramm.astro';
+import Karte from '../../components/Karte.astro';
+import standorte from '../../data/ki-rz-standorte.json';
+import zeitreihe from '../../data/ki-rz-zeitreihe.json';
+import laender from '../../data/ki-rz-laender.json';
+import staaten from '../../data/ki-rz-us-staaten.json';
+import groesste from '../../data/ki-rz-groesste.json';
+import vergleich from '../../data/ki-rz-leistung-vergleich.json';
+
+Für das Training und den Betrieb von KI-Modellen entstehen weltweit
+Rechenzentren, die Hunderte Megawatt bis mehrere Gigawatt Strom benötigen.
+Dieser Artikel zeigt, wo sie stehen, wie viel Rechenleistung sie bereits
+bereitstellen und wie viel in Bau und Planung ist.
+
+## Datengrundlage und Maßeinheit
+
+Grundlage ist die frei verfügbare Datenbank [Frontier Data Centers Hub](https://epoch.ai/data/data-centers)
+der Forschungsorganisation Epoch AI (Lizenz CC BY 4.0). Sie erfasst große
+KI-Rechenzentren anhand von Satellitenbildern, Genehmigungen, Unternehmensangaben
+und Presseberichten. Zum Abruf enthielt sie 101 Standorte.
+
+- **H100-Äquivalent (H100e):** Rechenleistung, ausgedrückt in der Zahl der
+  Grafikprozessoren Nvidia H100, die dafür nötig wären. Epoch AI
+  rechnet dazu die Leistung der tatsächlich verbauten Chips (Nvidia, Google
+  TPU, Amazon Trainium u. a.) für 8-Bit-Rechenoperationen auf die H100 um.
+  Server und Netzwerktechnik sind eingerechnet. Ein H100e ist daher
+  eine Rechenleistung, kein Chip: Neuere Chips zählen mehrfach.
+- **In Betrieb:** Der Stand zum Abruf, abgeleitet aus Satellitenbildern der
+  Kühlanlagen, Stromanschlüssen und Unternehmensangaben.
+- **Zusätzlich bis Ende 2027 und ab 2028:** Epochs Schätzung, wann weitere
+  Gebäude eines Standorts laut Genehmigungen, Stromverträgen und
+  Ankündigungen betriebsbereit sein sollen. Der Bau muss bei diesen
+  Standorten bereits begonnen haben; reine Ankündigungen ohne Baubeginn erfasst
+  die Datenbank nicht. Es sind Schätzungen mit erheblicher Unsicherheit;
+  Verzögerungen oder Absagen sind möglich.
+- **Abdeckung:** Die Datenbank ist keine Vollerhebung. Sie umfasst
+  vor allem große Standorte, die ab 2024 in Betrieb gehen, und reicht
+  bei den Planungen meist nur zwei bis drei Jahre in die Zukunft. Kleinere
+  Rechenzentren und viele Standorte in China sind nicht oder nur teilweise
+  enthalten.
+
+## Wie die Rechenleistung wächst
+
+Das erste Diagramm zeigt die Summe der Rechenleistung aller 101 Standorte
+jeweils zum Jahresende, in Millionen H100-Äquivalenten, 2022–2030. Bis
+einschließlich 2025 handelt es sich um beobachtete Werte, ab 2026 um Epochs
+Schätzungen für noch nicht erreichte Zeitpunkte. Weil die Datenbank nur Standorte
+mit begonnenem Bau enthält, ist der Verlauf nach 2027 ein Mindestwert: Standorte,
+die erst später begonnen werden, fehlen noch.
+
+<Diagramm
+  typ="linie"
+  daten={zeitreihe}
+  x="jahr"
+  y="wert"
+  serie="art"
+  prognose="Prognose"
+  serienFarben={{ Beobachtet: 'schwarz', Prognose: 'rot' }}
+  einheit="Mio. H100e"
+  titel="Rechenleistung der erfassten KI-Rechenzentren"
+  untertitel="Summe aller 101 Standorte zum Jahresende, in Millionen H100-Äquivalenten, 2022–2030"
+  quelle="Epoch AI, Frontier Data Centers Hub, Zeitreihen je Standort, eigene Summierung"
+  quelleUrl="https://epoch.ai/data/data-centers"
+  abgerufen="2026-12-13"
+/>
+
+## Wo die Standorte liegen
+
+Die Karten zeigen jeden Standort als Kreis. Der gelbe Kreis steht für die
+Rechenleistung nach vollständigem Ausbau, der rote Kreis für die Leistung, die
+schon in Betrieb ist. Die Kreisfläche ist proportional zur Rechenleistung.
+Standorte im selben Ort überdecken sich teilweise. Die Positionen sind auf
+Ort bzw. Landkreis genau und wurden anhand der Adressen der Datenbank gesetzt.
+
+<Karte
+  karte="welt"
+  daten={standorte}
+  titel="KI-Rechenzentren weltweit"
+  untertitel="Rechenleistung in H100-Äquivalenten: in Betrieb und nach Endausbau (Stand der Schätzungen)"
+  quelle="Epoch AI, Frontier Data Centers Hub, Standortdaten, eigene Karte"
+  quelleUrl="https://epoch.ai/data/data-centers"
+  abgerufen="2026-12-13"
+/>
+
+<Karte
+  karte="usa"
+  daten={standorte.filter((s) => s.land === 'USA')}
+  titel="KI-Rechenzentren in den USA"
+  untertitel="Rechenleistung in H100-Äquivalenten: in Betrieb und nach Endausbau (Stand der Schätzungen)"
+  quelle="Epoch AI, Frontier Data Centers Hub, Standortdaten, eigene Karte"
+  quelleUrl="https://epoch.ai/data/data-centers"
+  abgerufen="2026-12-13"
+/>
+
+## Verteilung nach Ländern und Bundesstaaten
+
+Das nächste Diagramm fasst die Standorte nach Land zusammen (die acht Länder mit der größten Rechenleistung), in Millionen
+H100-Äquivalenten, getrennt nach dem, was in Betrieb ist, was bis Ende 2027
+und was erst ab 2028 hinzukommen soll (VAE: Vereinigte Arabische Emirate). Das darauffolgende Diagramm zeigt die zwölf
+US-Bundesstaaten mit der größten Rechenleistung nach vollständigem Ausbau.
+In der Datenbank ist kein Standort in Deutschland enthalten.
+
+<Diagramm
+  typ="balken-gestapelt"
+  daten={laender}
+  x="name"
+  y="wert"
+  serie="phase"
+  serienFarben={{
+    'In Betrieb': '#c0392b',
+    'Zusätzlich bis Ende 2027': '#e6a800',
+    'Zusätzlich 2028 und später': '#c9c9c9',
+  }}
+  einheit="Mio. H100e"
+  titel="Rechenleistung der erfassten KI-Rechenzentren nach Land"
+  untertitel="Die acht Länder mit der größten Rechenleistung nach Endausbau, in Millionen H100-Äquivalenten"
+  quelle="Epoch AI, Frontier Data Centers Hub, eigene Summierung nach Land"
+  quelleUrl="https://epoch.ai/data/data-centers"
+  abgerufen="2026-12-13"
+/>
+
+<Diagramm
+  typ="balken-gestapelt"
+  daten={staaten}
+  x="name"
+  y="wert"
+  serie="phase"
+  serienFarben={{
+    'In Betrieb': '#c0392b',
+    'Zusätzlich bis Ende 2027': '#e6a800',
+    'Zusätzlich 2028 und später': '#c9c9c9',
+  }}
+  einheit="Mio. H100e"
+  titel="Rechenleistung der erfassten KI-Rechenzentren nach US-Bundesstaat"
+  untertitel="Die zwölf Bundesstaaten mit der größten Rechenleistung nach Endausbau, in Millionen H100-Äquivalenten"
+  quelle="Epoch AI, Frontier Data Centers Hub, eigene Summierung nach Bundesstaat"
+  quelleUrl="https://epoch.ai/data/data-centers"
+  abgerufen="2026-12-13"
+/>
+
+## Die größten Standorte
+
+Das Diagramm zeigt die 15 Standorte mit der größten Rechenleistung nach
+vollständigem Ausbau, in Millionen H100-Äquivalenten. Mehrere davon sind noch
+im Bau oder haben noch keine Leistung in Betrieb. Die Werte für die Jahre
+2028 und 2029 beruhen auf Planungen der Betreiber und Energieversorger und
+sind besonders unsicher.
+
+<Diagramm
+  typ="balken-horizontal"
+  daten={groesste}
+  x="name"
+  y="wert"
+  farbe="rot"
+  einheit="Mio. H100e"
+  titel="Die 15 größten KI-Rechenzentren nach vollständigem Ausbau"
+  untertitel="Geplante Rechenleistung bei Endausbau in Millionen H100-Äquivalenten (Schätzung)"
+  quelle="Epoch AI, Frontier Data Centers Hub, Zeitreihen je Standort"
+  quelleUrl="https://epoch.ai/data/data-centers"
+  abgerufen="2026-12-13"
+/>
+
+## Einordnung: Rechenzentren in Deutschland
+
+Um die Größenordnung einzuordnen, stellt das letzte Diagramm die elektrische
+IT-Leistung (Strom für Server, Speicher und Netzwerktechnik, ohne Kühlung) in
+Megawatt nebeneinander. Gezeigt sind alle Rechenzentren in Deutschland im Jahr
+2025 nach der Studie des [Borderstep Instituts](https://www.bitkom.org/Presse/Presseinformation/Rechenzentren-Deutschland-KI-treibt-Wachstum)
+im Auftrag des Branchenverbands Bitkom, außerdem die erfassten KI-Standorte
+weltweit, in Betrieb und nach Endausbau. Die beiden Quellen grenzen
+unterschiedlich ab: Die deutsche Zahl umfasst alle Rechenzentren ab 100 Kilowatt
+Anschlussleistung, auch solche ohne KI; die Datenbank von Epoch AI enthält
+nur große KI-Standorte.
+
+<Diagramm
+  typ="balken-horizontal"
+  daten={vergleich}
+  x="name"
+  y="wert"
+  farbe="gold"
+  einheit="MW"
+  titel="IT-Leistung: Deutschland und die erfassten KI-Rechenzentren"
+  untertitel="In Megawatt; Deutschland: alle Rechenzentren 2025, KI-Standorte: weltweit, laut Epoch AI"
+  quelle="Bitkom/Borderstep Institut, Rechenzentren in Deutschland (Update 2025), und Epoch AI, Frontier Data Centers Hub"
+  quelleUrl="https://www.bitkom.org/Presse/Presseinformation/Rechenzentren-Deutschland-KI-treibt-Wachstum"
+  abgerufen="2026-12-13"
+/>
+
+Die Daten von Epoch AI stehen als
+[Tabellen zum Herunterladen](https://epoch.ai/data/data-centers) bereit
+(abgerufen am 13. Dezember 2026). Die Umrisse der Karten stammen aus den
+frei verfügbaren Geodaten von [Natural Earth](https://www.naturalearthdata.com/)
+und des [US Census Bureau](https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html).
+Die Aufbereitung der Daten ist im Projekt als Skript `scripts/ki-rechenzentren.py` hinterlegt.

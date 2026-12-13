@@ -1,0 +1,47 @@
+[
+ {
+  "jahr": 2022,
+  "wert": 0.01,
+  "art": "Beobachtet"
+ },
+ {
+  "jahr": 2023,
+  "wert": 0.18,
+  "art": "Beobachtet"
+ },
+ {
+  "jahr": 2024,
+  "wert": 1.21,
+  "art": "Beobachtet"
+ },
+ {
+  "jahr": 2025,
+  "wert": 5.93,
+  "art": "Beobachtet"
+ },
+ {
+  "jahr": 2026,
+  "wert": 19.51,
+  "art": "Prognose"
+ },
+ {
+  "jahr": 2027,
+  "wert": 34.61,
+  "art": "Prognose"
+ },
+ {
+  "jahr": 2028,
+  "wert": 63.36,
+  "art": "Prognose"
+ },
+ {
+  "jahr": 2029,
+  "wert": 69.92,
+  "art": "Prognose"
+ },
+ {
+  "jahr": 2030,
+  "wert": 73.02,
+  "art": "Prognose"
+ }
+]

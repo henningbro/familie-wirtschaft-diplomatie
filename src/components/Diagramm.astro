@@ -174,12 +174,14 @@ const konfig = { ...rest, ereignisse: ereignisse.map((e, i) => ({ x: e.x, farbe:
         }),
         Plot.ruleY([0]),
       ];
-      const kurz = breite < 500 ? (d: string) => `'${String(d).slice(-2)}` : undefined;
       const jahre = [...summe.keys()];
-      const abstand = jahre.length > 25 ? (breite < 700 ? 10 : 5) : breite < 700 ? 5 : 0;
+      // Jahreszahlen kürzen und ausdünnen; Kategorien (z. B. Länder) bleiben unverändert in der Reihenfolge der Daten
+      const sindJahre = jahre.every((j) => /^\d{4}$/.test(String(j)));
+      const kurz = sindJahre && breite < 500 ? (d: string) => `'${String(d).slice(-2)}` : undefined;
+      const abstand = !sindJahre ? 0 : jahre.length > 25 ? (breite < 700 ? 10 : 5) : breite < 700 ? 5 : 0;
       const ticks = abstand ? jahre.filter((j) => Number(j) % abstand === 0) : undefined;
       extra = {
-        x: { type: 'band', label: null, tickFormat: kurz, ticks },
+        x: { type: 'band', label: null, tickFormat: kurz, ticks, domain: jahre },
         y: { grid: true, label: null, tickFormat: k.anteile ? (d: number) => `${d} %` : achse, ...(k.anteile ? { domain: [0, 100] } : {}) },
         color: { domain: namen, range: namen.map((n) => farbwert(k.serienFarben[n])), legend: true },
         height: Math.max(320, Math.min(460, breite * 0.7)),

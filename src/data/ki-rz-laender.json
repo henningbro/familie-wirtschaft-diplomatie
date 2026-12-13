@@ -1,0 +1,122 @@
+[
+ {
+  "name": "USA",
+  "phase": "In Betrieb",
+  "wert": 14.75
+ },
+ {
+  "name": "USA",
+  "phase": "Zusätzlich bis Ende 2027",
+  "wert": 15.64
+ },
+ {
+  "name": "USA",
+  "phase": "Zusätzlich 2028 und später",
+  "wert": 35.95
+ },
+ {
+  "name": "VAE",
+  "phase": "In Betrieb",
+  "wert": 0.25
+ },
+ {
+  "name": "VAE",
+  "phase": "Zusätzlich bis Ende 2027",
+  "wert": 0.0
+ },
+ {
+  "name": "VAE",
+  "phase": "Zusätzlich 2028 und später",
+  "wert": 1.77
+ },
+ {
+  "name": "Malaysia",
+  "phase": "In Betrieb",
+  "wert": 1.44
+ },
+ {
+  "name": "Malaysia",
+  "phase": "Zusätzlich bis Ende 2027",
+  "wert": 0.0
+ },
+ {
+  "name": "Malaysia",
+  "phase": "Zusätzlich 2028 und später",
+  "wert": 0.43
+ },
+ {
+  "name": "China",
+  "phase": "In Betrieb",
+  "wert": 0.43
+ },
+ {
+  "name": "China",
+  "phase": "Zusätzlich bis Ende 2027",
+  "wert": 0.64
+ },
+ {
+  "name": "China",
+  "phase": "Zusätzlich 2028 und später",
+  "wert": 0.19
+ },
+ {
+  "name": "Portugal",
+  "phase": "In Betrieb",
+  "wert": 0.03
+ },
+ {
+  "name": "Portugal",
+  "phase": "Zusätzlich bis Ende 2027",
+  "wert": 0.51
+ },
+ {
+  "name": "Portugal",
+  "phase": "Zusätzlich 2028 und später",
+  "wert": 0.0
+ },
+ {
+  "name": "Norwegen",
+  "phase": "In Betrieb",
+  "wert": 0.05
+ },
+ {
+  "name": "Norwegen",
+  "phase": "Zusätzlich bis Ende 2027",
+  "wert": 0.27
+ },
+ {
+  "name": "Norwegen",
+  "phase": "Zusätzlich 2028 und später",
+  "wert": 0.0
+ },
+ {
+  "name": "Finnland",
+  "phase": "In Betrieb",
+  "wert": 0.05
+ },
+ {
+  "name": "Finnland",
+  "phase": "Zusätzlich bis Ende 2027",
+  "wert": 0.18
+ },
+ {
+  "name": "Finnland",
+  "phase": "Zusätzlich 2028 und später",
+  "wert": 0.0
+ },
+ {
+  "name": "Schweden",
+  "phase": "In Betrieb",
+  "wert": 0.0
+ },
+ {
+  "name": "Schweden",
+  "phase": "Zusätzlich bis Ende 2027",
+  "wert": 0.07
+ },
+ {
+  "name": "Schweden",
+  "phase": "Zusätzlich 2028 und später",
+  "wert": 0.07
+ }
+]

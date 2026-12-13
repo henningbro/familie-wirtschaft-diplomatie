@@ -1,0 +1,130 @@
+---
+/**
+ * Karte mit Kreisen je Standort (Observable Plot). Die Kreisfläche ist proportional zum Wert.
+ * Hinterlegt sind die Umrisse aus public/welt-laender.json bzw. public/usa-staaten.json
+ * (Natural Earth bzw. US Census Bureau, über die npm-Pakete world-atlas und us-atlas).
+ *
+ * Beispiel:
+ *   <Karte karte="usa" daten={standorte} titel="…" untertitel="…" quelle="…" quelleUrl="…" abgerufen="2026-12-13" />
+ *
+ * Erwartete Felder je Standort: name, ort, lat, lon, betrieb, ende (Werte in H100-Äquivalenten).
+ */
+interface Props {
+  karte: 'welt' | 'usa';
+  daten: { name: string; ort: string; lat: number; lon: number; betrieb: number; ende: number }[];
+  titel: string;
+  untertitel?: string;
+  quelle: string;
+  quelleUrl: string;
+  /** Abrufdatum der Quelle im Format JJJJ-MM-TT */
+  abgerufen: string;
+}
+
+const { titel, untertitel, quelle, quelleUrl, abgerufen, karte, daten } = Astro.props;
+const abrufdatum = new Date(abgerufen).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+const basis = import.meta.env.BASE_URL.replace(/\/$/, '');
+const konfig = { karte, daten, umriss: `${basis}/${karte === 'usa' ? 'usa-staaten' : 'welt-laender'}.json` };
+---
+
+<figure class="diagramm">
+  <figcaption>
+    <strong>{titel}</strong>
+    {untertitel && <span>{untertitel}</span>}
+  </figcaption>
+  <div class="karte" data-karte={JSON.stringify(konfig)}></div>
+  <p class="legende">
+    <span class="kreis gross"></span> geplanter Endausbau
+    <span class="kreis klein"></span> bereits in Betrieb
+    <span class="hinweis">Kreisfläche proportional zu den H100-Äquivalenten</span>
+  </p>
+  <p class="quelle">
+    Quelle: <a href={quelleUrl} target="_blank" rel="noopener">{quelle}</a>, abgerufen am {abrufdatum}
+  </p>
+</figure>
+
+<script>
+  import * as Plot from '@observablehq/plot';
+
+  async function zeichne(el: HTMLElement, umriss: any) {
+    const k = JSON.parse(el.dataset.karte!);
+    const css = getComputedStyle(document.documentElement);
+    const farbe = (v: string) => css.getPropertyValue(v).trim();
+    const breite = el.clientWidth;
+    const usa = k.karte === 'usa';
+    const mio = (v: number) => (v / 1e6).toLocaleString('de-DE', { maximumFractionDigits: 2 }) + ' Mio.';
+    // Ohne Betrieb noch kein roter Kreis; Standorte sehr nahe beieinander überdecken sich teilweise
+    const sortiert = [...k.daten].sort((a, b) => b.ende - a.ende);
+    const maxR = usa ? 34 : 26;
+    const hoehe = usa ? Math.max(260, breite * 0.62) : Math.max(260, breite * 0.52);
+
+    el.replaceChildren(
+      Plot.plot({
+        width: breite,
+        height: hoehe,
+        style: { background: 'transparent', fontSize: '13px' },
+        projection: usa
+          ? { type: 'albers-usa' }
+          : { type: 'equal-earth', domain: { type: 'MultiPoint', coordinates: [[-125, 52], [-70, 28], [8, 62], [60, 20], [118, 40], [145, -38], [-22, 64], [8, 58]] } },
+        r: { type: 'sqrt', domain: [0, 7.2e6], range: [0, maxR] },
+        marks: [
+          Plot.geo(umriss, { fill: farbe('--muted'), fillOpacity: 0.14, stroke: farbe('--muted'), strokeOpacity: 0.5, strokeWidth: 0.6 }),
+          Plot.dot(sortiert, { x: 'lon', y: 'lat', r: 'ende', fill: farbe('--gold'), fillOpacity: 0.28, stroke: farbe('--gold'), strokeWidth: 1.2 }),
+          Plot.dot(sortiert.filter((d) => d.betrieb > 0), { x: 'lon', y: 'lat', r: 'betrieb', fill: farbe('--rot'), fillOpacity: 0.85 }),
+          Plot.tip(
+            sortiert,
+            Plot.pointer({
+              x: 'lon',
+              y: 'lat',
+              title: (d) => `${d.name} (${d.ort})\nIn Betrieb: ${mio(d.betrieb)} H100e\nEndausbau: ${mio(d.ende)} H100e`,
+            }),
+          ),
+        ],
+      }),
+    );
+  }
+
+  const elemente = document.querySelectorAll<HTMLElement>('[data-karte]');
+  const geladen: Record<string, Promise<any>> = {};
+  const alle = () =>
+    elemente.forEach(async (el) => {
+      const { umriss } = JSON.parse(el.dataset.karte!);
+      geladen[umriss] ??= fetch(umriss).then((r) => r.json());
+      zeichne(el, await geladen[umriss]);
+    });
+  alle();
+
+  let breiteZuletzt = window.innerWidth;
+  window.addEventListener('resize', () => {
+    if (window.innerWidth === breiteZuletzt) return;
+    breiteZuletzt = window.innerWidth;
+    alle();
+  });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', alle);
+</script>
+
+<style>
+  .diagramm {
+    margin: 2rem 0;
+    padding: 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  figcaption { display: flex; flex-direction: column; margin-bottom: 0.75rem; }
+  figcaption strong { font-size: 1.05rem; }
+  figcaption span { color: var(--muted); font-size: 0.9rem; }
+  .karte { min-height: 260px; }
+  .legende {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.6rem;
+    margin: 0.5rem 0 0;
+    font-size: 0.88rem !important;
+  }
+  .kreis { display: inline-block; border-radius: 50%; flex: none; }
+  .kreis.gross { width: 1.1rem; height: 1.1rem; background: color-mix(in srgb, var(--gold) 28%, transparent); border: 1.5px solid var(--gold); }
+  .kreis.klein { width: 0.7rem; height: 0.7rem; background: var(--rot); margin-left: 0.6rem; }
+  .hinweis { color: var(--muted); margin-left: 0.6rem; }
+  .quelle { margin: 0.5rem 0 0; font-size: 0.78rem !important; color: var(--muted); }
+</style>

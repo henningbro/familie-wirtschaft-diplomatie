@@ -1,0 +1,62 @@
+[
+ {
+  "name": "Microsoft Fairwater Wisconsin (Mount Pleasant)",
+  "wert": 7.12
+ },
+ {
+  "name": "Meta Hyperion (Holly Ridge)",
+  "wert": 5.24
+ },
+ {
+  "name": "OpenAI Stargate New Mexico (Doña Ana County)",
+  "wert": 5.1
+ },
+ {
+  "name": "OpenAI Stargate Shackelford (Shackelford County)",
+  "wert": 4.56
+ },
+ {
+  "name": "Google Fort Wayne (Fort Wayne)",
+  "wert": 2.94
+ },
+ {
+  "name": "OpenAI Stargate Michigan (Saline Township)",
+  "wert": 2.88
+ },
+ {
+  "name": "OpenAI Stargate Wisconsin (Port Washington)",
+  "wert": 2.63
+ },
+ {
+  "name": "OpenAI Stargate Milam (Milam County)",
+  "wert": 2.5
+ },
+ {
+  "name": "Google Cedar Rapids (Cedar Rapids)",
+  "wert": 2.48
+ },
+ {
+  "name": "Goodnight (Armstrong County)",
+  "wert": 2.28
+ },
+ {
+  "name": "QTS Cedar Rapids (Fairfax)",
+  "wert": 2.25
+ },
+ {
+  "name": "Colossus 2 (Memphis)",
+  "wert": 2.12
+ },
+ {
+  "name": "OpenAI Stargate UAE (Abu Dhabi)",
+  "wert": 2.02
+ },
+ {
+  "name": "Anthropic-Amazon New Carlisle (New Carlisle)",
+  "wert": 1.75
+ },
+ {
+  "name": "Crusoe Abilene Expansion (Abilene)",
+  "wert": 1.71
+ }
+]

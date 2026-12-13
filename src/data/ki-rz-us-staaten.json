@@ -1,0 +1,182 @@
+[
+ {
+  "name": "Texas",
+  "phase": "In Betrieb",
+  "wert": 2.2
+ },
+ {
+  "name": "Texas",
+  "phase": "Zusätzlich bis Ende 2027",
+  "wert": 5.71
+ },
+ {
+  "name": "Texas",
+  "phase": "Zusätzlich 2028 und später",
+  "wert": 6.47
+ },
+ {
+  "name": "Wisconsin",
+  "phase": "In Betrieb",
+  "wert": 0.45
+ },
+ {
+  "name": "Wisconsin",
+  "phase": "Zusätzlich bis Ende 2027",
+  "wert": 0.0
+ },
+ {
+  "name": "Wisconsin",
+  "phase": "Zusätzlich 2028 und später",
+  "wert": 9.31
+ },
+ {
+  "name": "New Mexico",
+  "phase": "In Betrieb",
+  "wert": 0.13
+ },
+ {
+  "name": "New Mexico",
+  "phase": "Zusätzlich bis Ende 2027",
+  "wert": 0.0
+ },
+ {
+  "name": "New Mexico",
+  "phase": "Zusätzlich 2028 und später",
+  "wert": 5.84
+ },
+ {
+  "name": "Louisiana",
+  "phase": "In Betrieb",
+  "wert": 0.0
+ },
+ {
+  "name": "Louisiana",
+  "phase": "Zusätzlich bis Ende 2027",
+  "wert": 0.34
+ },
+ {
+  "name": "Louisiana",
+  "phase": "Zusätzlich 2028 und später",
+  "wert": 5.24
+ },
+ {
+  "name": "Iowa",
+  "phase": "In Betrieb",
+  "wert": 0.41
+ },
+ {
+  "name": "Iowa",
+  "phase": "Zusätzlich bis Ende 2027",
+  "wert": 3.62
+ },
+ {
+  "name": "Iowa",
+  "phase": "Zusätzlich 2028 und später",
+  "wert": 1.11
+ },
+ {
+  "name": "Indiana",
+  "phase": "In Betrieb",
+  "wert": 1.4
+ },
+ {
+  "name": "Indiana",
+  "phase": "Zusätzlich bis Ende 2027",
+  "wert": 1.02
+ },
+ {
+  "name": "Indiana",
+  "phase": "Zusätzlich 2028 und später",
+  "wert": 2.47
+ },
+ {
+  "name": "Ohio",
+  "phase": "In Betrieb",
+  "wert": 1.76
+ },
+ {
+  "name": "Ohio",
+  "phase": "Zusätzlich bis Ende 2027",
+  "wert": 1.36
+ },
+ {
+  "name": "Ohio",
+  "phase": "Zusätzlich 2028 und später",
+  "wert": 0.83
+ },
+ {
+  "name": "Michigan",
+  "phase": "In Betrieb",
+  "wert": 0.0
+ },
+ {
+  "name": "Michigan",
+  "phase": "Zusätzlich bis Ende 2027",
+  "wert": 0.0
+ },
+ {
+  "name": "Michigan",
+  "phase": "Zusätzlich 2028 und später",
+  "wert": 2.88
+ },
+ {
+  "name": "Tennessee",
+  "phase": "In Betrieb",
+  "wert": 1.85
+ },
+ {
+  "name": "Tennessee",
+  "phase": "Zusätzlich bis Ende 2027",
+  "wert": 0.65
+ },
+ {
+  "name": "Tennessee",
+  "phase": "Zusätzlich 2028 und später",
+  "wert": 0.0
+ },
+ {
+  "name": "Nebraska",
+  "phase": "In Betrieb",
+  "wert": 0.59
+ },
+ {
+  "name": "Nebraska",
+  "phase": "Zusätzlich bis Ende 2027",
+  "wert": 0.47
+ },
+ {
+  "name": "Nebraska",
+  "phase": "Zusätzlich 2028 und später",
+  "wert": 0.71
+ },
+ {
+  "name": "Virginia",
+  "phase": "In Betrieb",
+  "wert": 1.07
+ },
+ {
+  "name": "Virginia",
+  "phase": "Zusätzlich bis Ende 2027",
+  "wert": 0.15
+ },
+ {
+  "name": "Virginia",
+  "phase": "Zusätzlich 2028 und später",
+  "wert": 0.19
+ },
+ {
+  "name": "Mississippi",
+  "phase": "In Betrieb",
+  "wert": 0.39
+ },
+ {
+  "name": "Mississippi",
+  "phase": "Zusätzlich bis Ende 2027",
+  "wert": 0.13
+ },
+ {
+  "name": "Mississippi",
+  "phase": "Zusätzlich 2028 und später",
+  "wert": 0.79
+ }
+]
