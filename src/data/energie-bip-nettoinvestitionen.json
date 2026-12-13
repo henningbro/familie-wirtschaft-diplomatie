@@ -1,0 +1,507 @@
+[
+ {
+  "jahr": 1991,
+  "serie": "Energieverbrauch",
+  "wert": 100.0
+ },
+ {
+  "jahr": 1991,
+  "serie": "Bruttoinlandsprodukt",
+  "wert": 100.0
+ },
+ {
+  "jahr": 1992,
+  "serie": "Energieverbrauch",
+  "wert": 98.2
+ },
+ {
+  "jahr": 1992,
+  "serie": "Bruttoinlandsprodukt",
+  "wert": 102.0
+ },
+ {
+  "jahr": 1993,
+  "serie": "Energieverbrauch",
+  "wert": 97.3
+ },
+ {
+  "jahr": 1993,
+  "serie": "Bruttoinlandsprodukt",
+  "wert": 101.0
+ },
+ {
+  "jahr": 1994,
+  "serie": "Energieverbrauch",
+  "wert": 96.9
+ },
+ {
+  "jahr": 1994,
+  "serie": "Bruttoinlandsprodukt",
+  "wert": 103.6
+ },
+ {
+  "jahr": 1995,
+  "serie": "Energieverbrauch",
+  "wert": 98.0
+ },
+ {
+  "jahr": 1995,
+  "serie": "Bruttoinlandsprodukt",
+  "wert": 105.2
+ },
+ {
+  "jahr": 1996,
+  "serie": "Energieverbrauch",
+  "wert": 101.2
+ },
+ {
+  "jahr": 1996,
+  "serie": "Bruttoinlandsprodukt",
+  "wert": 106.3
+ },
+ {
+  "jahr": 1997,
+  "serie": "Energieverbrauch",
+  "wert": 100.5
+ },
+ {
+  "jahr": 1997,
+  "serie": "Bruttoinlandsprodukt",
+  "wert": 108.3
+ },
+ {
+  "jahr": 1998,
+  "serie": "Energieverbrauch",
+  "wert": 99.9
+ },
+ {
+  "jahr": 1998,
+  "serie": "Bruttoinlandsprodukt",
+  "wert": 110.5
+ },
+ {
+  "jahr": 1999,
+  "serie": "Energieverbrauch",
+  "wert": 97.7
+ },
+ {
+  "jahr": 1999,
+  "serie": "Bruttoinlandsprodukt",
+  "wert": 112.9
+ },
+ {
+  "jahr": 2000,
+  "serie": "Energieverbrauch",
+  "wert": 98.3
+ },
+ {
+  "jahr": 2000,
+  "serie": "Bruttoinlandsprodukt",
+  "wert": 116.1
+ },
+ {
+  "jahr": 2001,
+  "serie": "Energieverbrauch",
+  "wert": 101.2
+ },
+ {
+  "jahr": 2001,
+  "serie": "Bruttoinlandsprodukt",
+  "wert": 118.0
+ },
+ {
+  "jahr": 2002,
+  "serie": "Energieverbrauch",
+  "wert": 98.9
+ },
+ {
+  "jahr": 2002,
+  "serie": "Bruttoinlandsprodukt",
+  "wert": 117.8
+ },
+ {
+  "jahr": 2003,
+  "serie": "Energieverbrauch",
+  "wert": 99.1
+ },
+ {
+  "jahr": 2003,
+  "serie": "Bruttoinlandsprodukt",
+  "wert": 117.1
+ },
+ {
+  "jahr": 2004,
+  "serie": "Energieverbrauch",
+  "wert": 99.9
+ },
+ {
+  "jahr": 2004,
+  "serie": "Bruttoinlandsprodukt",
+  "wert": 118.5
+ },
+ {
+  "jahr": 2005,
+  "serie": "Energieverbrauch",
+  "wert": 99.5
+ },
+ {
+  "jahr": 2005,
+  "serie": "Bruttoinlandsprodukt",
+  "wert": 119.6
+ },
+ {
+  "jahr": 2006,
+  "serie": "Energieverbrauch",
+  "wert": 102.5
+ },
+ {
+  "jahr": 2006,
+  "serie": "Bruttoinlandsprodukt",
+  "wert": 124.2
+ },
+ {
+  "jahr": 2007,
+  "serie": "Energieverbrauch",
+  "wert": 97.5
+ },
+ {
+  "jahr": 2007,
+  "serie": "Bruttoinlandsprodukt",
+  "wert": 127.8
+ },
+ {
+  "jahr": 2008,
+  "serie": "Energieverbrauch",
+  "wert": 98.7
+ },
+ {
+  "jahr": 2008,
+  "serie": "Bruttoinlandsprodukt",
+  "wert": 128.9
+ },
+ {
+  "jahr": 2009,
+  "serie": "Energieverbrauch",
+  "wert": 92.3
+ },
+ {
+  "jahr": 2009,
+  "serie": "Bruttoinlandsprodukt",
+  "wert": 121.7
+ },
+ {
+  "jahr": 2010,
+  "serie": "Energieverbrauch",
+  "wert": 97.1
+ },
+ {
+  "jahr": 2010,
+  "serie": "Bruttoinlandsprodukt",
+  "wert": 126.8
+ },
+ {
+  "jahr": 2011,
+  "serie": "Energieverbrauch",
+  "wert": 92.1
+ },
+ {
+  "jahr": 2011,
+  "serie": "Bruttoinlandsprodukt",
+  "wert": 131.6
+ },
+ {
+  "jahr": 2012,
+  "serie": "Energieverbrauch",
+  "wert": 92.9
+ },
+ {
+  "jahr": 2012,
+  "serie": "Bruttoinlandsprodukt",
+  "wert": 132.2
+ },
+ {
+  "jahr": 2013,
+  "serie": "Energieverbrauch",
+  "wert": 95.0
+ },
+ {
+  "jahr": 2013,
+  "serie": "Bruttoinlandsprodukt",
+  "wert": 132.9
+ },
+ {
+  "jahr": 2014,
+  "serie": "Energieverbrauch",
+  "wert": 90.9
+ },
+ {
+  "jahr": 2014,
+  "serie": "Bruttoinlandsprodukt",
+  "wert": 135.8
+ },
+ {
+  "jahr": 2015,
+  "serie": "Energieverbrauch",
+  "wert": 91.3
+ },
+ {
+  "jahr": 2015,
+  "serie": "Bruttoinlandsprodukt",
+  "wert": 138.2
+ },
+ {
+  "jahr": 2016,
+  "serie": "Energieverbrauch",
+  "wert": 91.9
+ },
+ {
+  "jahr": 2016,
+  "serie": "Bruttoinlandsprodukt",
+  "wert": 141.4
+ },
+ {
+  "jahr": 2017,
+  "serie": "Energieverbrauch",
+  "wert": 92.5
+ },
+ {
+  "jahr": 2017,
+  "serie": "Bruttoinlandsprodukt",
+  "wert": 145.5
+ },
+ {
+  "jahr": 2018,
+  "serie": "Energieverbrauch",
+  "wert": 90.4
+ },
+ {
+  "jahr": 2018,
+  "serie": "Bruttoinlandsprodukt",
+  "wert": 147.3
+ },
+ {
+  "jahr": 2019,
+  "serie": "Energieverbrauch",
+  "wert": 88.5
+ },
+ {
+  "jahr": 2019,
+  "serie": "Bruttoinlandsprodukt",
+  "wert": 148.9
+ },
+ {
+  "jahr": 2020,
+  "serie": "Energieverbrauch",
+  "wert": 81.8
+ },
+ {
+  "jahr": 2020,
+  "serie": "Bruttoinlandsprodukt",
+  "wert": 142.9
+ },
+ {
+  "jahr": 2021,
+  "serie": "Energieverbrauch",
+  "wert": 85.1
+ },
+ {
+  "jahr": 2021,
+  "serie": "Bruttoinlandsprodukt",
+  "wert": 148.6
+ },
+ {
+  "jahr": 2022,
+  "serie": "Energieverbrauch",
+  "wert": 81.0
+ },
+ {
+  "jahr": 2022,
+  "serie": "Bruttoinlandsprodukt",
+  "wert": 151.3
+ },
+ {
+  "jahr": 2023,
+  "serie": "Energieverbrauch",
+  "wert": 73.3
+ },
+ {
+  "jahr": 2023,
+  "serie": "Bruttoinlandsprodukt",
+  "wert": 149.8
+ },
+ {
+  "jahr": 2024,
+  "serie": "Energieverbrauch",
+  "wert": 72.8
+ },
+ {
+  "jahr": 2024,
+  "serie": "Bruttoinlandsprodukt",
+  "wert": 149.8
+ },
+ {
+  "jahr": 2025,
+  "serie": "Energieverbrauch",
+  "wert": 73.0
+ },
+ {
+  "jahr": 2025,
+  "serie": "Bruttoinlandsprodukt",
+  "wert": 150.1
+ },
+ {
+  "jahr": 1995,
+  "serie": "Nettoinvestitionsquote in % des BIP (rechte Achse)",
+  "wert": 7.1
+ },
+ {
+  "jahr": 1996,
+  "serie": "Nettoinvestitionsquote in % des BIP (rechte Achse)",
+  "wert": 6.4
+ },
+ {
+  "jahr": 1997,
+  "serie": "Nettoinvestitionsquote in % des BIP (rechte Achse)",
+  "wert": 6.0
+ },
+ {
+  "jahr": 1998,
+  "serie": "Nettoinvestitionsquote in % des BIP (rechte Achse)",
+  "wert": 6.2
+ },
+ {
+  "jahr": 1999,
+  "serie": "Nettoinvestitionsquote in % des BIP (rechte Achse)",
+  "wert": 6.3
+ },
+ {
+  "jahr": 2000,
+  "serie": "Nettoinvestitionsquote in % des BIP (rechte Achse)",
+  "wert": 6.1
+ },
+ {
+  "jahr": 2001,
+  "serie": "Nettoinvestitionsquote in % des BIP (rechte Achse)",
+  "wert": 4.7
+ },
+ {
+  "jahr": 2002,
+  "serie": "Nettoinvestitionsquote in % des BIP (rechte Achse)",
+  "wert": 2.9
+ },
+ {
+  "jahr": 2003,
+  "serie": "Nettoinvestitionsquote in % des BIP (rechte Achse)",
+  "wert": 2.3
+ },
+ {
+  "jahr": 2004,
+  "serie": "Nettoinvestitionsquote in % des BIP (rechte Achse)",
+  "wert": 1.9
+ },
+ {
+  "jahr": 2005,
+  "serie": "Nettoinvestitionsquote in % des BIP (rechte Achse)",
+  "wert": 1.8
+ },
+ {
+  "jahr": 2006,
+  "serie": "Nettoinvestitionsquote in % des BIP (rechte Achse)",
+  "wert": 2.7
+ },
+ {
+  "jahr": 2007,
+  "serie": "Nettoinvestitionsquote in % des BIP (rechte Achse)",
+  "wert": 2.9
+ },
+ {
+  "jahr": 2008,
+  "serie": "Nettoinvestitionsquote in % des BIP (rechte Achse)",
+  "wert": 2.8
+ },
+ {
+  "jahr": 2009,
+  "serie": "Nettoinvestitionsquote in % des BIP (rechte Achse)",
+  "wert": 0.6
+ },
+ {
+  "jahr": 2010,
+  "serie": "Nettoinvestitionsquote in % des BIP (rechte Achse)",
+  "wert": 1.4
+ },
+ {
+  "jahr": 2011,
+  "serie": "Nettoinvestitionsquote in % des BIP (rechte Achse)",
+  "wert": 2.5
+ },
+ {
+  "jahr": 2012,
+  "serie": "Nettoinvestitionsquote in % des BIP (rechte Achse)",
+  "wert": 2.2
+ },
+ {
+  "jahr": 2013,
+  "serie": "Nettoinvestitionsquote in % des BIP (rechte Achse)",
+  "wert": 1.7
+ },
+ {
+  "jahr": 2014,
+  "serie": "Nettoinvestitionsquote in % des BIP (rechte Achse)",
+  "wert": 2.1
+ },
+ {
+  "jahr": 2015,
+  "serie": "Nettoinvestitionsquote in % des BIP (rechte Achse)",
+  "wert": 2.1
+ },
+ {
+  "jahr": 2016,
+  "serie": "Nettoinvestitionsquote in % des BIP (rechte Achse)",
+  "wert": 2.5
+ },
+ {
+  "jahr": 2017,
+  "serie": "Nettoinvestitionsquote in % des BIP (rechte Achse)",
+  "wert": 2.6
+ },
+ {
+  "jahr": 2018,
+  "serie": "Nettoinvestitionsquote in % des BIP (rechte Achse)",
+  "wert": 2.9
+ },
+ {
+  "jahr": 2019,
+  "serie": "Nettoinvestitionsquote in % des BIP (rechte Achse)",
+  "wert": 2.9
+ },
+ {
+  "jahr": 2020,
+  "serie": "Nettoinvestitionsquote in % des BIP (rechte Achse)",
+  "wert": 2.0
+ },
+ {
+  "jahr": 2021,
+  "serie": "Nettoinvestitionsquote in % des BIP (rechte Achse)",
+  "wert": 1.9
+ },
+ {
+  "jahr": 2022,
+  "serie": "Nettoinvestitionsquote in % des BIP (rechte Achse)",
+  "wert": 1.7
+ },
+ {
+  "jahr": 2023,
+  "serie": "Nettoinvestitionsquote in % des BIP (rechte Achse)",
+  "wert": 0.9
+ },
+ {
+  "jahr": 2024,
+  "serie": "Nettoinvestitionsquote in % des BIP (rechte Achse)",
+  "wert": 0.2
+ },
+ {
+  "jahr": 2025,
+  "serie": "Nettoinvestitionsquote in % des BIP (rechte Achse)",
+  "wert": -0.1
+ }
+]

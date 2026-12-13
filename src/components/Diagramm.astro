@@ -24,6 +24,12 @@ interface Props {
   serienFarben?: Record<string, string>;
   /** Nur bei typ="linie" mit `serie`: Name der Serie, die eine Prognose ist; sie wird gestrichelt und mit hinterlegtem Bereich gezeichnet */
   prognose?: string;
+  /** Nur bei typ="linie" mit `serie`: Name der Serie, die auf einer zweiten y-Achse rechts gezeichnet wird. Erfordert `yBereich` (linke Achse) und `yBereichRechts`; beide Bereiche sollten gleich viele gleich große Schritte (5) ergeben, damit die Gitternetzlinien passen. */
+  serieRechts?: string;
+  /** Wertebereich der rechten y-Achse, z. B. [-2, 8] */
+  yBereichRechts?: [number, number];
+  /** Einheit der rechten Achse für die Anzeige beim Darüberfahren, z. B. "%" */
+  einheitRechts?: string;
   /** Nur bei typ="balken-gestapelt": Anteile am jeweiligen Gesamtwert in Prozent statt der absoluten Werte */
   anteile?: boolean;
   einheit?: string;
@@ -101,7 +107,38 @@ const konfig = { ...rest, ereignisse: ereignisse.map((e, i) => ({ x: e.x, farbe:
 
     let marks;
     let extra = {};
-    if (k.typ === 'linie' && k.serie) {
+    if (k.typ === 'linie' && k.serie && k.serieRechts && k.yBereich && k.yBereichRechts) {
+      // Zwei y-Achsen: Die Serie rechts wird auf den Bereich der linken Achse umgerechnet;
+      // die rechte Achse beschriftet dieselben Positionen mit den ursprünglichen Werten.
+      const namen = Object.keys(k.serienFarben ?? {});
+      const [l0, l1] = k.yBereich;
+      const [r0, r1] = k.yBereichRechts;
+      const schritte = 5;
+      const nachLinks = (v: number) => l0 + ((v - r0) / (r1 - r0)) * (l1 - l0);
+      const rechtsWerte = Array.from({ length: schritte + 1 }, (_, i) => r0 + (i * (r1 - r0)) / schritte);
+      const linksWerte = Array.from({ length: schritte + 1 }, (_, i) => l0 + (i * (l1 - l0)) / schritte);
+      const rechts = (d) => d[k.serie] === k.serieRechts;
+      const daten = k.daten.map((d) => ({ ...d, _y: rechts(d) ? nachLinks(d[k.y]) : d[k.y] }));
+      const farbeRechts = farbwert(k.serienFarben[k.serieRechts] ?? 'rot');
+      const anzeige = (d) => (rechts(d) ? `${d[k.serie]}, ${d[k.x]}: ${d[k.y].toLocaleString('de-DE')}${k.einheitRechts ? ` ${k.einheitRechts}` : ''}` : `${d[k.serie]}, ${d[k.x]}: ${zahl(d[k.y])}`);
+      marks = [
+        // Nulllinie der rechten Achse
+        ...(r0 < 0 && r1 > 0 ? [Plot.ruleY([nachLinks(0)], { stroke: farbeRechts, strokeDasharray: '4,3', strokeOpacity: 0.6 })] : []),
+        Plot.lineY(daten, { x: k.x, y: '_y', stroke: k.serie, strokeWidth: 2.5 }),
+        Plot.dot(daten, { x: k.x, y: '_y', fill: k.serie, r: 2.5 }),
+        // Eine explizite Achse unterdrückt die automatische, deshalb beide Achsen und das Gitter hier
+        Plot.gridY(linksWerte, { stroke: 'currentColor', strokeOpacity: 0.1 }),
+        Plot.axisY(linksWerte, { anchor: 'left', tickFormat: achse }),
+        Plot.axisY(rechtsWerte.map(nachLinks), { anchor: 'right', color: farbeRechts, tickFormat: (_d, i) => achse(rechtsWerte[i]) }),
+        Plot.tip(daten, Plot.pointer({ x: k.x, y: '_y', title: anzeige })),
+      ];
+      extra = {
+        x: { tickFormat: 'd', label: null },
+        y: { grid: true, label: null, domain: k.yBereich, ticks: linksWerte, tickFormat: achse },
+        color: { domain: namen, range: namen.map((n) => farbwert(k.serienFarben[n])), legend: true },
+        marginRight: 50,
+      };
+    } else if (k.typ === 'linie' && k.serie) {
       // Mehrere Linien mit Legende über dem Diagramm
       const namen = Object.keys(k.serienFarben ?? {});
       const istPrognose = (d) => d[k.serie] === k.prognose;

@@ -1,0 +1,93 @@
+---
+layout: ../../layouts/ArtikelLayout.astro
+titel: Energieverbrauch und Wohlstand in Deutschland
+beschreibung: Energieverbrauch, Wirtschaftsleistung und Nettoinvestitionsquote in Deutschland seit den 1990er-Jahren in einem Diagramm.
+kategorien: [Wirtschaft]
+datum: 2026-12-13
+---
+import Diagramm from '../../components/Diagramm.astro';
+import daten from '../../data/energie-bip-nettoinvestitionen.json';
+
+Eine verbreitete These lautet, dass Wohlstand und Energieverbrauch eng
+zusammenhängen. Im internationalen Querschnitt zeigt sich häufig ein Zusammenhang
+([Csereklyei und Stern](https://openresearch-repository.anu.edu.au/bitstream/1885/15765/3/Csereklyei%20and%20Stern%20Global%20Energy%20Use%202015.pdf));
+ob er sich für ein einzelnes, bereits reiches Land über die Zeit fortsetzt,
+ist umstritten. Dieser Artikel stellt für Deutschland dar, wie sich der
+Energieverbrauch, die Wirtschaftsleistung und die Nettoinvestitionsquote seit
+den 1990er-Jahren entwickelt haben.
+
+## Das Diagramm
+
+Das Diagramm zeigt drei Größen:
+
+- **Energieverbrauch** und **Bruttoinlandsprodukt (BIP)**, preisbereinigt, von
+  1991 bis 2025 als Index, wobei das Jahr 1991 jeweils 100 entspricht
+  (linke Achse). Der Energieverbrauch ist der Bruttoinlandsverbrauch an Energie
+  nach Eurostat. Er entspricht dem Primärenergieverbrauch, ist aber anders
+  abgegrenzt als in den Bilanzen der Arbeitsgemeinschaft Energiebilanzen
+  (AGEB), und umfasst den Verbrauch im Inland, nicht die Energie, die in
+  importierten Gütern steckt.
+- Die **Nettoinvestitionsquote** von 1995 bis 2025 in Prozent des BIP
+  (rechte Achse, rot). Sie ergibt sich aus den Bruttoanlageinvestitionen
+  abzüglich der Abschreibungen der Gesamtwirtschaft, gemessen am BIP in
+  jeweiligen Preisen. Liegt sie unter der gestrichelten Nulllinie, gleichen die
+  Investitionen den Verschleiß des Kapitalstocks nicht mehr aus.
+
+Das BIP erfasst die in einem Jahr erwirtschaftete Leistung, nicht aber, ob
+dabei Substanz aufgebaut oder abgebaut wird. Die Enquete-Kommission
+„Wachstum, Wohlstand, Lebensqualität“ des Bundestags (2010–2013) führt die
+Nettoinvestitionsquote deshalb als Warnlampe in ihrem Indikatorensatz auf
+([DIW Wochenbericht 9/2013](https://www.diw.de/documents/publikationen/73/diw_01.c.416405.de/13-9-1.pdf)).
+
+<Diagramm
+  typ="linie"
+  daten={daten}
+  x="jahr"
+  y="wert"
+  serie="serie"
+  serienFarben={{
+    Energieverbrauch: 'gold',
+    Bruttoinlandsprodukt: 'schwarz',
+    'Nettoinvestitionsquote in % des BIP (rechte Achse)': 'rot',
+  }}
+  serieRechts="Nettoinvestitionsquote in % des BIP (rechte Achse)"
+  einheitRechts="%"
+  yBereich={[60, 160]}
+  yBereichRechts={[-2, 8]}
+  titel="Energieverbrauch, BIP und Nettoinvestitionsquote"
+  untertitel="Links: Index, 1991 = 100, preisbereinigt. Rechts: Prozent des BIP. 1991–2025"
+  quelle="Eurostat (nrg_bal_c, nama_10_gdp, nasa_10_nf_tr), eigene Berechnung"
+  quelleUrl="https://ec.europa.eu/eurostat/databrowser/view/nasa_10_nf_tr/default/table?lang=de"
+  abgerufen="2026-12-13"
+  ereignisse={[
+    {
+      x: 2008,
+      text: 'Am 15. September 2008 meldet die US-Investmentbank Lehman Brothers Insolvenz an; die Pleite gilt als Höhepunkt der internationalen Finanzkrise.',
+      quelle: 'Harvard Business School, Baker Library, Lehman Brothers Collection',
+      quelleUrl: 'https://www.library.hbs.edu/hc/lehman/Exhibition/Bankruptcy',
+      abgerufen: '2026-12-13',
+    },
+  ]}
+/>
+
+## Hinweise zur Lesart
+
+- Die beiden Achsen haben unterschiedliche Maßstäbe. Wie weit die Linien
+  auseinanderliegen oder sich kreuzen, hängt von der gewählten Skalierung ab
+  und sagt für sich nichts aus.
+- Das Diagramm zeigt, was gleichzeitig geschehen ist. Es belegt keine
+  Ursache-Wirkungs-Beziehung zwischen Energieverbrauch, Wirtschaftsleistung und
+  Investitionen.
+- Sinkt der inländische Energieverbrauch, weil energieintensive Produktion ins
+  Ausland verlagert wird, bleibt der Energiebedarf der in Deutschland
+  konsumierten Güter bestehen. Diese Verlagerung ist hier nicht abgebildet.
+- Die Werte ab 2023 sind vorläufig. Die Indexreihen und die
+  Nettoinvestitionsquote sind eigene Berechnungen aus den Eurostat-Daten; die
+  Quote entspricht nicht zwingend der Definition der Enquete-Kommission.
+
+## Quellen
+
+- Energieverbrauch: [Eurostat, Vollständige Energiebilanzen (nrg_bal_c)](https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_c/default/table?lang=de), abgerufen am 13. Dezember 2026.
+- Bruttoinlandsprodukt und Bruttoanlageinvestitionen: [Eurostat, BIP und Hauptkomponenten (nama_10_gdp)](https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table?lang=de), abgerufen am 13. Dezember 2026.
+- Abschreibungen: [Eurostat, Nichtfinanzielle Sektorenkonten (nasa_10_nf_tr)](https://ec.europa.eu/eurostat/databrowser/view/nasa_10_nf_tr/default/table?lang=de), abgerufen am 13. Dezember 2026.
+- Indikatorensatz: [DIW Berlin, Wochenbericht 9/2013, Wohlstandsindikatoren](https://www.diw.de/documents/publikationen/73/diw_01.c.416405.de/13-9-1.pdf), abgerufen am 13. Dezember 2026.
