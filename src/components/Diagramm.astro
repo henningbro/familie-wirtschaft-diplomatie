@@ -221,7 +221,9 @@ const konfig = { ...rest, ereignisse: ereignisse.map((e, i) => ({ x: e.x, farbe:
         Plot.text(k.daten, { y: k.x, x: k.y, text: (d) => zahl(d[k.y]), dx: 4, textAnchor: 'start' }),
         Plot.ruleX([0]),
       ];
-      extra = { y: { label: null }, x: { label: null, axis: null }, marginLeft: 110, marginRight: 95 };
+      // Linker Rand passt sich der längsten Beschriftung an (höchstens 45 % der Breite)
+      const längste = Math.max(...k.daten.map((d) => String(d[k.x]).length));
+      extra = { y: { label: null }, x: { label: null, axis: null }, marginLeft: Math.min(Math.max(110, längste * 7 + 10), breite * 0.45), marginRight: 95 };
     }
 
     // Ereignisse: gestrichelte Linie mit Nummer, Erläuterung steht unter dem Diagramm

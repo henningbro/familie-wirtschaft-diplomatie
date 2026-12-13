@@ -1,0 +1,38 @@
+[
+ {
+  "gruppe": "Sozialversicherungspflichtig Beschäftigte",
+  "wert": 41.3
+ },
+ {
+  "gruppe": "Rentnerinnen, Rentner und Pensionäre",
+  "wert": 27.4
+ },
+ {
+  "gruppe": "Schülerinnen und Schüler",
+  "wert": 11.9
+ },
+ {
+  "gruppe": "Kinder in Kindertagesbetreuung",
+  "wert": 4.9
+ },
+ {
+  "gruppe": "Selbstständige",
+  "wert": 4.4
+ },
+ {
+  "gruppe": "Arbeitslose",
+  "wert": 3.5
+ },
+ {
+  "gruppe": "Ausschließlich geringfügig Beschäftigte",
+  "wert": 3.5
+ },
+ {
+  "gruppe": "Studierende",
+  "wert": 3.4
+ },
+ {
+  "gruppe": "Beamte, Richter und Soldaten",
+  "wert": 2.4
+ }
+]
